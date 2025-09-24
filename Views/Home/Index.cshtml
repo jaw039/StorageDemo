@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@model IndexModel
+
+<div class="text-center">
+    <h1 class="display-4">Upload Demo</h1>
+</div>
+
+@* Check if there is error, and how many errors there are  *@
+@if (Model.PageErros?.Count >0)
+{
+    <ul class="text-danger">
+        @foreach(var err in Model.PageErros)
+        {
+            @* Give us a list errors *@
+            <li>@err</li>
+        }
+    </ul>
+}
+
+@*If we have uploaded the file we want to display the URL*@
+@if (!string.IsNullOrWhiteSpace(Model.FileUrl))
+{
+    <p>Uploaded File URL: @Model.FileUrl</p>
+}
+
+<h2>Upload File</h2>
+<form method="post" enctype="multipart/form-data" 
+    asp-controller="Home" asp-action="UploadFile">
+    <input type = "file" name="file" class="form-control mb-3"/>
+    <button type ="submit" class="btn btn-primary mb-3">Upload</button>
+</form>
+
+<h2>Retrieve File</h2>
+<form method="post" asp-action="GetFile" asp-controller="Home">
+    <label for="fileUrl" class=" = "form-label">File URL:"</label>
+    <input type = "text" id =" "fileUrl" class="form-control mb-3" />
+    <button type="submit" class="btn btn-primary mb-3">Download File</button>
+</form>
